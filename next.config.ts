@@ -6,6 +6,7 @@ const withNextIntl = createNextIntlPlugin("./src/i18n/request.ts");
 
 const nextConfig: NextConfig = {
   env: {
+    BACKEND_URL: process.env.BACKEND_URL,
     ...kindeUrlEnv(),
   },
 };

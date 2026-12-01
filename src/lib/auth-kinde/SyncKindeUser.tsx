@@ -33,7 +33,7 @@ export default function SyncKindeUser() {
         }
         if (!backendUrl) {
           throw new Error(
-            "Backend URL is missing. Set NEXT_PUBLIC_BACKEND_URL to the API, including /api/v1.",
+            "Backend URL is missing. Set BACKEND_URL to the API, including /api/v1.",
           );
         }
         const response = await fetch(`${backendUrl}/auth/sync-kinde-user`, {
@@ -50,7 +50,7 @@ export default function SyncKindeUser() {
         }
         if (body.trimStart().startsWith("<")) {
           throw new Error(
-            `Sync request returned a web page instead of JSON. NEXT_PUBLIC_BACKEND_URL is ${backendUrl}.`,
+            `Sync request returned a web page instead of JSON. BACKEND_URL is ${backendUrl}.`,
           );
         }
         JSON.parse(body);
